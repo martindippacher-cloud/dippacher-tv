@@ -42,6 +42,38 @@ const PRECACHE = [
   './assets/karpfen_0461Lr.jpg'
 ];
 
+/* Große Mediendateien (Video): nicht pro Version neu laden, sondern aus einem älteren Cache übernehmen.
+   Gleicher Dateiname = gleicher Inhalt. Wird ein Video ersetzt, bekommt es einen neuen Dateinamen. */
+async function cacheMedium(c, u) {
+  const req = new Request(u);
+  if (await c.match(req)) return;
+  const alt = await caches.match(req);
+  if (alt) { await c.put(req, alt.clone()); return; }
+  await c.add(new Request(u, {cache:'reload'}));
+}
+
+/* Video-Anfragen: aus dem Cache, auch Teilanfragen (Range) – sonst kann der Player nicht an den Anfang springen.
+   Nicht im Cache: unverändert ans Netz weiterreichen (ohne zu speichern). */
+async function medienAntwort(req) {
+  const c = await caches.open(CACHE);
+  const hit = await c.match(req.url);
+  if (!hit) return fetch(req);
+  const range = req.headers.get('range');
+  const m = range && /^bytes=(\d*)-(\d*)$/.exec(range);
+  if (!m) return hit;
+  const blob = await hit.clone().blob();
+  const size = blob.size;
+  let start, end;
+  if (m[1] === '') { start = Math.max(0, size - Number(m[2])); end = size - 1; }
+  else { start = Number(m[1]); end = m[2] === '' ? size - 1 : Math.min(Number(m[2]), size - 1); }
+  if (!(start < size) || start > end) return new Response(null, {status: 416, headers: {'Content-Range': 'bytes */' + size}});
+  return new Response(blob.slice(start, end + 1), {status: 206, headers: {
+    'Content-Type': hit.headers.get('Content-Type') || 'video/mp4',
+    'Content-Length': String(end - start + 1),
+    'Content-Range': 'bytes ' + start + '-' + end + '/' + size
+  }});
+}
+
 self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
     const c = await caches.open(CACHE);
@@ -57,9 +89,13 @@ self.addEventListener('install', (e) => {
           /* Bilder der Folie (z. B. Plakat-PNGs in assets/vereine/) gleich mitcachen, damit sie offline da sind */
           const f = await (await c.match(u)).clone().json();
           const kachelBilder = Array.isArray(f.kacheln) ? f.kacheln.map(k => k && k.bild) : [];
-          const bilder = [].concat(Array.isArray(f.bilder) ? f.bilder : [], f.bild || [], f.qr || [], f.logo || [], kachelBilder)
+          const bilder = [].concat(Array.isArray(f.bilder) ? f.bilder : [], f.bild || [], f.qr || [], f.logo || [], f.poster || [], kachelBilder)
             .filter(b => typeof b === 'string' && b && !/^https?:/i.test(b));
           for (const b of bilder) { try { if (!(await c.match('./' + b.replace(/^\.\//, '')))) await c.add('./' + b.replace(/^\.\//, '')); } catch (_) {} }
+          /* Video-Folie: Datei komplett cachen (offline + Range-Anfragen aus dem Cache, siehe medienAntwort) */
+          if (f.typ === 'video' && typeof f.datei === 'string' && f.datei && !/^https?:/i.test(f.datei)) {
+            try { await cacheMedium(c, './' + f.datei.replace(/^\.\//, '')); } catch (_) {}
+          }
         } catch (_) {}
       }
       /* Folien, die nur noch eine Dashboard-Kachel braucht (z. B. Teaser aus folien/archiv/). */
@@ -110,6 +146,7 @@ self.addEventListener('fetch', (e) => {
     return;
   }
   if (url.pathname.endsWith('/sw.js')) return;
+  if (/\.(mp4|webm)$/i.test(url.pathname)) { e.respondWith(medienAntwort(req)); return; }
   if (isShell(req, url)) e.respondWith(networkFirst(req));
   else e.respondWith(staleWhileRevalidate(e, req));
 });

@@ -195,16 +195,23 @@ Ohne HTML-Inhalt – nur Mediendatei Vollbild.
 {
   "id": "promo-clip",
   "typ": "video",
-  "titel": "Optional",
-  "datei": "assets/promo.mp4",
-  "fit": "contain",
-  "dauer": 30
+  "titel": "Name für die Übersicht",
+  "datei": "assets/videos/promo.mp4",
+  "poster": "assets/videos/promo-poster.jpg",
+  "klasse": "ohne-beschriftung",
+  "fit": "cover",
+  "dauer": 15
 }
 ```
 
+- Format: MP4, H.264 (High, Level 4.2, yuv420p), 1920×1080, 50 fps (europäische TVs), **ohne Ton**, `+faststart`, unter ca. 15 MB (GitHub Pages, Fully Kiosk). Der Player spielt immer `muted autoplay playsinline` (Browser-Policy).
 - Ohne `dauer`: Länge aus der Videodatei (Ende → nächste Folie)
-- Mit `dauer`: feste Sekunden (Video startet bei jedem Durchlauf neu)
-- Immer `muted` + `autoplay` (Browser-Policy)
+- Mit `dauer`: feste Sekunden (Video startet bei jedem Durchlauf neu, `loop` ist dann gesetzt). Am Videoende ca. 1,5 s Standbild einplanen (so lange blendet die Folie aus), `dauer` = Videolänge − 1,5 s.
+- `poster`: Standbild (erstes Bild), das vor dem Start angezeigt wird. Optional.
+- `klasse: "ohne-beschriftung"`: blendet die automatische Titelzeile unten aus (Text steckt schon im Video); `titel`/`unter` dienen dann nur der Übersicht. Ohne diese Klasse erscheint `titel`/`unter` als Beschriftung über dem Video.
+- Wichtige Bildinhalte nicht in die untere Bildkante legen: die Logoleiste verdeckt unten rund 9 % (ab ca. y = 983 px).
+- Offline: der Service-Worker lädt die Videodatei einer Folie in `auswahl.json` beim Update komplett in den Cache und liefert sie auch für Teilanfragen (Range) aus dem Cache. Gleicher Dateiname = gleicher Inhalt: **wird ein Video ersetzt, bekommt es einen neuen Dateinamen.**
+- Für die Übersicht ein Vorschaubild `assets/vorschau/<id>.jpg` (640×360) ablegen, z. B. mit `ffmpeg -ss 8 -i video.mp4 -frames:v 1 -vf scale=640:360 assets/vorschau/<id>.jpg`.
 
 Beispiele im Repo: `folien/beispiele/beispiel-bild.json`, `folien/beispiele/beispiel-video.json` (beide `aktiv:false`).
 

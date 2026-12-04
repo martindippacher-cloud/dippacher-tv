@@ -125,6 +125,7 @@ body.lb-on .f.bestand .bst{max-height:calc(84vh - 3vh - 3.4vw*1.05 - 2.3vw*1.3 -
 .f.media .media-cap{position:absolute;left:0;right:0;bottom:9vh;padding:9vh 4vw 1.6vh;background:linear-gradient(0deg,rgba(245,237,223,.94) 0%,rgba(245,237,223,.94) 58%,rgba(245,237,223,0.922) 61.5%,rgba(245,237,223,0.870) 65.0%,rgba(245,237,223,0.793) 68.5%,rgba(245,237,223,0.696) 72.0%,rgba(245,237,223,0.586) 75.5%,rgba(245,237,223,0.470) 79.0%,rgba(245,237,223,0.354) 82.5%,rgba(245,237,223,0.244) 86.0%,rgba(245,237,223,0.147) 89.5%,rgba(245,237,223,0.070) 93.0%,rgba(245,237,223,0.018) 96.5%,rgba(245,237,223,0.000) 100.0%);z-index:3}
 .f.media .media-cap h1{font-size:3.4vw;margin:0 0 .4vh}
 .f.media .media-cap h2{font-size:2.4vw;margin:0}
+.f.media.ohne-beschriftung .media-cap{display:none}  /* Videos mit eigener Beschriftung im Bild: titel/unter nur für die Übersicht */
 /* Sofort-Einblendung Overlay */
 #einblendung{position:absolute;inset:0;z-index:20;display:none;align-items:center;justify-content:center;background:rgba(245,237,223,.96);padding:6vw;box-sizing:border-box}
 #einblendung.on{display:flex}
@@ -383,7 +384,8 @@ function buildSlide(f){
     if(!src) markKaputt(f,e,'kein Bild'); else img.onerror=function(){markKaputt(f,e,'Bild fehlt: '+src)};
   }else if(typ==='video'){
     const src=f.datei||'';
-    e.innerHTML='<video class="media-full '+fitClass(f)+'" src="'+esc(src)+'" muted autoplay playsinline preload="auto"></video>'+cap;
+    /* loop nur bei fester Dauer: so bleibt das Bild nicht schwarz, falls die Dauer länger als das Video ist. Ohne Dauer endet die Folie mit dem Video. */
+    e.innerHTML='<video class="media-full '+fitClass(f)+'" src="'+esc(src)+'"'+(f.poster?' poster="'+esc(f.poster)+'"':'')+' muted autoplay playsinline preload="auto"'+(f.dauer?' loop':'')+'></video>'+cap;
     const v=e.querySelector('video');
     if(!src) markKaputt(f,e,'kein Video'); else v.onerror=function(){markKaputt(f,e,'Video fehlt: '+src)};
   }else{
@@ -449,7 +451,7 @@ function startPlayer(FOLIEN){
     /* Dashboard hat eigene Kopfzeile mit Logo und Uhr: untere Logoleiste dann ausblenden */
     document.body.classList.toggle('dash-on', !!(FOLIEN[i] && FOLIEN[i].typ==='dashboard'));
     const v=els[i]&&els[i].querySelector('video');
-    if(v){try{v.currentTime=0; v.play().catch(function(){})}catch(err){}}
+    if(v){try{v.muted=true; v.currentTime=0; v.play().catch(function(){})}catch(err){}}
   }
   function next(){
     if(P.has('folie')) return;
