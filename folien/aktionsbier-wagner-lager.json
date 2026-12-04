@@ -3,9 +3,9 @@
   "typ": "video",
   "titel": "Unser Aktionsbier",
   "unter": "Lagerbier ungespundet<br>Brauerei Wagner, Merkendorf",
-  "_quelle": "Video 50 fps aus Brauereifoto und Flasche (assets/aktionsbier-wagner-*, von Martin; Flasche unverändert). Texte, Preis 4,20 € und Werte 1:1 aus der bisherigen Standfolie (jetzt folien/archiv/aktionsbier-wagner-lager.json). Preis und „frisch vom Fass“: Martin, 23.11.2026.",
-  "datei": "assets/videos/aktionsbier-wagner-lager.mp4",
-  "poster": "assets/videos/aktionsbier-wagner-lager-poster.jpg",
+  "_quelle": "TV-Fassung 25 fps, H.264 Main, Level 4.0, ca. 4,3 Mbit/s, für TCL/Fully Kiosk. Inhalt unverändert: Brauereifoto und Flasche von Martin, Texte und 4,20 € wie die Standfolie in folien/archiv/aktionsbier-wagner-lager.json. Die 50-fps-High-Fassung (aktionsbier-wagner-lager.mp4) bleibt als Master, geht aber nicht mehr auf den TV.",
+  "datei": "assets/videos/aktionsbier-wagner-lager-25p.mp4",
+  "poster": "assets/videos/aktionsbier-wagner-lager-25p-poster.jpg",
   "fit": "cover",
   "klasse": "ohne-beschriftung",
   "dauer": 15
