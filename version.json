@@ -1,4 +1,4 @@
 {
-  "version": "2026-12-04T16:38:34+01:00",
-  "notiz": "Aktionsbier Wagner TV-Fassung 25 fps (Main Level 4.0); Service-Worker fasst Video nicht an; Imagefilm und Weihnachts-Clip noch nicht live"
+  "version": "2026-12-04T17:07:19+01:00",
+  "notiz": "Aktionsbier Wagner wieder als Standfolie (Dauer 25 s, gleiche Position); Videodateien bleiben im Repo, nicht in der Rotation; SW-, Überblendungs- und Schnee-Fixes bleiben; Imagefilm und Weihnachts-Clip noch nicht live"
 }
