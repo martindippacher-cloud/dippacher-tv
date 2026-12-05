@@ -435,6 +435,7 @@ Eine Folie mit `"exklusiv": { "von": "17:30", "bis": "18:30" }` läuft in diesem
 | `foodbox` | ausgeblendet, Vorlage in `folien/archiv/` | zuvor Pause im Betriebsurlaub |
 | `bestand` | in der Rotation; Pause 21.12.2026–06.01.2027 | Martin: Automat im Betriebsurlaub nicht befüllt |
 | `kloesse` | gelöscht (Datei, Miniatur und `assets/kloesse.jpg`) | war Food-Box-Folie |
+| `weihnachtsfeier-liederkranz-2026` | ausgeblendet, Vorlage in `folien/archiv/` (war bis 05.12.2026 22:00) | Flyer GV Liederkranz; Termin bleibt in `termine.json` |
 
 Reservieren-QR (`assets/qr_reservierung_resmio.png`) zeigt direkt auf Resmio:
 `https://app.resmio.com/gaststatte-dippacher/widget?fullscreen=true` (Link von dippacher.de/online-reservierung.html).
