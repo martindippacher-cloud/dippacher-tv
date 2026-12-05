@@ -1,0 +1,24 @@
+{
+  "id": "weiberfasching-2027",
+  "_quelle": "Flyer Poppendorfer Weiberfasching, von Chef Bot am 05.12.2026 (Original: assets/vereine/original/weiberfasching-2027.jpg, Quelle: /workspace/digital_signage_input/weiberfasching_2027_flyer.jpg). Kernpunkte nur vom Flyer, nichts ergänzt. Preis oder Eintritt stehen nicht auf dem Flyer. Wochentag steht nicht auf dem Flyer.",
+  "typ": "plakat",
+  "layout": "mitText",
+  "titel": "Poppendorfer Weiberfasching",
+  "bilder": [
+    "assets/vereine/weiberfasching-2027.jpg"
+  ],
+  "kernpunkte": {
+    "verein": "Poppendorfer Faschingskiebitze",
+    "titel": "Weiberfasching",
+    "datum": "4. Februar 2027",
+    "uhrzeit": "Einlass 18:00 Uhr · Beginn 19:00 Uhr",
+    "ort": "Gaststätte Dippacher",
+    "punkte": [
+      "Live-Musik mit Duo Hits + More – Die Musik für Ihr Fest",
+      "Kartenverkauf: 02.01.2027 – 15:00 Uhr, Feuerwehrhaus Poppendorf"
+    ]
+  },
+  "dauer": 20,
+  "bisDatum": "2027-02-04",
+  "bisZeit": "19:00"
+}

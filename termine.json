@@ -9,6 +9,7 @@
     { "datum": "2027-01-07", "titel": "Wieder da", "quelle": "folien/oeffnung-dezember.json: „Wieder da – ab Do. 7. Januar 2027“" },
     { "datum": "2027-01-30", "titel": "Faschingsball GV Liederkranz", "zeit": "19:30 Uhr", "quelle": "Plakat GV Liederkranz Poppendorf (assets/vereine/original/faschingsball-2027.png): „Samstag, 30.01.2027 … Beginn: 19.30 Uhr“" },
     { "datum": "2026-12-05", "titel": "Weihnachtsfeier Liederkranz", "zeit": "18:30 Uhr", "quelle": "Flyer Weihnachtsfeier Gesangverein Liederkranz Poppendorf (assets/vereine/original/weihnachtsfeier-liederkranz-2026.jpg): 5. Dezember 2026, 18:30 Uhr im Vereinslokal Gaststätte Dippacher. Wochentag Samstag aus dem Kalender." },
-    { "datum": "2026-12-13", "titel": "Adventsfenster Poppendorf (Dorfstraße 14)", "zeit": "18:00 Uhr", "quelle": "Flyer Adventsfenster 2026: 3. Advent, Sonntag 13.12.2026, Poppendorf, Dorfstraße 14, immer um 18.00 Uhr" }
+    { "datum": "2026-12-13", "titel": "Adventsfenster Poppendorf (Dorfstraße 14)", "zeit": "18:00 Uhr", "quelle": "Flyer Adventsfenster 2026: 3. Advent, Sonntag 13.12.2026, Poppendorf, Dorfstraße 14, immer um 18.00 Uhr" },
+    { "datum": "2027-02-04", "titel": "Poppendorfer Weiberfasching", "zeit": "19:00 Uhr", "quelle": "Flyer Poppendorfer Weiberfasching (assets/vereine/original/weiberfasching-2027.jpg): „4. FEBRUAR 2027 … Beginn 19:00 Uhr“ in der Gaststätte Dippacher. Kartenverkauf 02.01.2027, 15:00 Uhr, Feuerwehrhaus Poppendorf." }
   ]
 }
