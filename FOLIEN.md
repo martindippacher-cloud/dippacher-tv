@@ -440,3 +440,5 @@ Eine Folie mit `"exklusiv": { "von": "17:30", "bis": "18:30" }` läuft in diesem
 
 Reservieren-QR (`assets/qr_reservierung_resmio.png`) zeigt direkt auf Resmio:
 `https://app.resmio.com/gaststatte-dippacher/widget?fullscreen=true` (Link von dippacher.de/online-reservierung.html).
+
+| `weihnachtsfeier-caecilia-2026` | nur am 20.12.2026, 25 s, direkt nach dem Dashboard; ab 21.12. automatisch weg | Martin, 20.12.2026: Begrüßung Gesangverein Cäcilia Heroldsbach zur Weihnachtsfeier |
